@@ -77,7 +77,7 @@
 
             <ScrollView Grid.Row="2" Margin="12" VerticalScrollBarVisibility="Never">
                 <VerticalStackLayout>
-                    <ActivityIndicator IsRunning="{Binding IsDiscovering, Mode=OneWay}" Color="{DynamicResource TextColor}" VerticalOptions="Center" HorizontalOptions="Center" />
+                    <ActivityIndicator IsRunning="{Binding IsDiscovering, Mode=OneWay}" VerticalOptions="Center" HorizontalOptions="Center" />
                     <Label VerticalTextAlignment="Start" Text="{Binding Result, Mode=OneWay}" />
                 </VerticalStackLayout>
             </ScrollView>

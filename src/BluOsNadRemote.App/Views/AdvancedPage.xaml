@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <views:BaseContentPage xmlns:views="clr-namespace:BluOsNadRemote.App.Views"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -27,7 +27,7 @@
                             <Label Grid.Row="5" Grid.Column="1" Text="{Binding MainAudioRate, Mode=OneWay}" />
                             <BoxView Grid.Row="6" Grid.ColumnSpan="2" Style="{StaticResource DisplaySeparator}"/>
                             <Label Grid.Row="7" Grid.Column="0" Text="{lang:Text AudioReturnChannel}" />
-                            <Ellipse Fill="{Binding ARCColor, Mode=OneWay}" Grid.Row="7" Grid.Column="1"  Stroke="Black" StrokeThickness="1" WidthRequest="12" HeightRequest="12" HorizontalOptions="Start" VerticalOptions="Center" />
+                            <Ellipse Fill="{Binding ARCColor, Mode=OneWay}" Grid.Row="7" Grid.Column="1"  Stroke="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource Gray500}}" StrokeThickness="1" WidthRequest="12" HeightRequest="12" HorizontalOptions="Start" VerticalOptions="Center" />
                         </Grid>
                     </Border>
                     <contentviews:FormItem Label="{lang:Text Sub}">
@@ -48,7 +48,7 @@
                     </contentviews:FormItem>
 
                     <contentviews:FormItem Label="{lang:Text DisplayIsDimmed}">
-                        <Switch IsToggled="{Binding MainDimmer}" ThumbColor="Black" OnColor="Silver" />
+                        <Switch IsToggled="{Binding MainDimmer}" />
                     </contentviews:FormItem>
                     
                     <contentviews:FormItem Label="{lang:Text TogglePower}">

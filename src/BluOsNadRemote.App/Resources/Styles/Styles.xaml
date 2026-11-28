@@ -406,7 +406,6 @@
     <Style x:Key="ListItemImageStyle" TargetType="Image">
         <Setter Property="WidthRequest" Value="64" />
         <Setter Property="MinimumHeightRequest" Value="56" />
-        <Setter Property="VerticalOptions" Value="Start"/>
         <Setter Property="VerticalOptions" Value="Center"/>
     </Style>
 
@@ -447,7 +446,7 @@
     </Style>
 
     <Style x:Key="ListItemSubTextStyle" TargetType="Label">
-        <Setter Property="TextColor" Value="Gray" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="LineBreakMode" Value="WordWrap"/>
         <Setter Property="MaxLines" Value="2"/>

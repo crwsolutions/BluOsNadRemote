@@ -22,10 +22,6 @@ public partial class RemoteStepper : ContentView
         set { SetValue(ValueProperty, value); }
     }
 
-    public Color ButtonColor { get; set; } = Colors.Black;
-
-    public Color LabelColor { get; set; } = Colors.Black;
-
     public RemoteStepper()
     {
         InitializeComponent();

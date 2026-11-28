@@ -1,4 +1,4 @@
-﻿namespace BluOsNadRemote.App.Extensions;
+namespace BluOsNadRemote.App.Extensions;
 
 internal static class BorderExtensions
 {
@@ -10,7 +10,9 @@ internal static class BorderExtensions
         }
 
         border.IsVisible = true;
-        border.BackgroundColor = Colors.White;
+        // A white ripple only shows on dark backgrounds; use a dark tone in light mode.
+        var lightRipple = (Color)Application.Current!.Resources["Gray600"]!;
+        border.BackgroundColor = Application.Current.RequestedTheme == AppTheme.Dark ? Colors.White : lightRipple;
         border.Opacity = 0.3;
         border.Scale = 5;
 

@@ -5,8 +5,8 @@
              x:Class="BluOsNadRemote.App.ContentViews.SpectrumAnalyzerView"
              x:DataType="cv:SpectrumAnalyzerView">
     <Grid x:Name="RootGrid" Padding="0,0,0,2" ColumnDefinitions="2*,1*,2*,1*,2*">
-        <Border StrokeThickness="0" x:Name="Bar1" Grid.Column="0" VerticalOptions="End" BackgroundColor="White" StrokeShape="RoundRectangle 6 6 0 0" />
-        <Border StrokeThickness="0" x:Name="Bar2" Grid.Column="2" VerticalOptions="End" BackgroundColor="White" StrokeShape="RoundRectangle 6 6 0 0" />
-        <Border StrokeThickness="0" x:Name="Bar3" Grid.Column="4" VerticalOptions="End" BackgroundColor="White" StrokeShape="RoundRectangle 6 6 0 0" />
+        <Border StrokeThickness="0" x:Name="Bar1" Grid.Column="0" VerticalOptions="End" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" StrokeShape="RoundRectangle 6 6 0 0" />
+        <Border StrokeThickness="0" x:Name="Bar2" Grid.Column="2" VerticalOptions="End" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" StrokeShape="RoundRectangle 6 6 0 0" />
+        <Border StrokeThickness="0" x:Name="Bar3" Grid.Column="4" VerticalOptions="End" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" StrokeShape="RoundRectangle 6 6 0 0" />
     </Grid>
 </ContentView>

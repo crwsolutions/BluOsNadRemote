@@ -17,7 +17,7 @@
             </contentviews:FormItem>
 
             <contentviews:FormItem Label="{lang:Text EndPoint}" Grid.Row="2">
-                <Label Text="{Binding Uri, Mode=OneWay}" Margin="8,0,0,0" TextColor="Gray" />
+                <Label Text="{Binding Uri, Mode=OneWay}" Margin="8,0,0,0" TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
             </contentviews:FormItem>
         </VerticalStackLayout>
 
@@ -27,7 +27,7 @@
             <Button Grid.Column="2" Text="{lang:Text Save}" HorizontalOptions="Fill" Command="{Binding SaveCommand}" />
         </Grid>
 
-        <ActivityIndicator IsRunning="{Binding IsBusy}" Grid.Row="2" Color="{DynamicResource TextColor}" VerticalOptions="Start" Margin="24" />
+        <ActivityIndicator IsRunning="{Binding IsBusy}" Grid.Row="2" VerticalOptions="Start" Margin="24" />
         <ScrollView Grid.Row="2" Margin="12">
             <Label VerticalTextAlignment="Start" Text="{Binding Result, Mode=OneWay}" />
         </ScrollView>

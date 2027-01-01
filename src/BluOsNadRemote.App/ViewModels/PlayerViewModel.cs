@@ -9,9 +9,6 @@ namespace BluOsNadRemote.App.ViewModels;
 
 public partial class PlayerViewModel : BaseRefreshViewModel, IDisposable
 {
-    private string? _skipAction;
-    private string? _backAction;
-
     [Dependency]
     private readonly BluPlayerService _bluPlayerService;
 
@@ -89,11 +86,11 @@ public partial class PlayerViewModel : BaseRefreshViewModel, IDisposable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(State))]
     [NotifyPropertyChangedFor(nameof(IsPlaying))]
+    [NotifyPropertyChangedFor(nameof(IsBackVisible))]
+    [NotifyPropertyChangedFor(nameof(IsSkipVisible))]
     public partial PlayerState PlayerState { get; set; }
 
     public bool IsPlaying => PlayerState == PlayerState.Streaming || PlayerState == PlayerState.Playing;
-
-    partial void OnPlayerStateChanged(PlayerState value) => SetControls();
 
     [ObservableProperty]
     public partial string StreamFormat { get; set; }
@@ -133,10 +130,18 @@ public partial class PlayerViewModel : BaseRefreshViewModel, IDisposable
     public partial bool IsStartVisible { get; set; }
 
     [ObservableProperty]
-    public partial bool IsBackVisible { get; set; }
+    [NotifyPropertyChangedFor(nameof(IsBackVisible), nameof(IsSkipVisible))]
+    public partial string? BackActionUrl { get; set; }
 
     [ObservableProperty]
-    public partial bool IsSkipVisible { get; set; }
+    [NotifyPropertyChangedFor(nameof(IsBackVisible), nameof(IsSkipVisible))]
+    public partial string? SkipActionUrl { get; set; }
+
+    public bool IsBackVisible => PlayerState is PlayerState.Playing or PlayerState.Paused
+        || (PlayerState == PlayerState.Streaming && BackActionUrl != null);
+
+    public bool IsSkipVisible => PlayerState is PlayerState.Playing or PlayerState.Paused
+        || (PlayerState == PlayerState.Streaming && SkipActionUrl != null);
 
     public bool IsPauseVisible => !IsStartVisible;
 
@@ -350,56 +355,10 @@ public partial class PlayerViewModel : BaseRefreshViewModel, IDisposable
         AlbumID = media.AlbumID;
         TrackstationID = media.TrackstationID;
 
-        SetActions(media.Actions);
+        BackActionUrl = media.Actions.FirstOrDefault(action => action.Action == PlayerAction.Back)?.Url;
+        SkipActionUrl = media.Actions.FirstOrDefault(action => action.Action == PlayerAction.Skip)?.Url;
         PlayerState = media.PlayerState;
         CanSeek = media.CanSeek;
-    }
-
-    private void SetActions(IReadOnlyList<StreamingRadioAction> actions)
-    {
-        _backAction = null;
-        _skipAction = null;
-
-        if (actions == null)
-        {
-            return;
-        }
-
-        foreach (var action in actions)
-        {
-            if (action.Action == PlayerAction.Back && action.Url != null)
-            {
-                _backAction = action.Url;
-            }
-            if (action.Action == PlayerAction.Skip && action.Url != null)
-            {
-                _skipAction = action.Url;
-            }
-        }
-    }
-
-    private void SetControls()
-    {
-        if (PlayerState == PlayerState.Streaming)
-        {
-            var backButtonVisibility = false;
-            var skipButtonVisibility = false;
-            if (_backAction != null)
-            {
-                backButtonVisibility = true;
-            }
-            if (_skipAction != null)
-            {
-                skipButtonVisibility = true;
-            }
-            IsBackVisible = backButtonVisibility;
-            IsSkipVisible = skipButtonVisibility;
-        }
-        else if (PlayerState == PlayerState.Playing)
-        {
-            IsBackVisible = true;
-            IsSkipVisible = true;
-        }
     }
 
     private async Task SetAndClampVolumeAsync(int percentage)
@@ -529,13 +488,13 @@ public partial class PlayerViewModel : BaseRefreshViewModel, IDisposable
             {
                 if (_bluPlayerService.BluPlayer != null)
                 {
-                    if (_skipAction == null)
+                    if (SkipActionUrl == null)
                     {
                         await _bluPlayerService.BluPlayer.Skip();
                     }
                     else
                     {
-                        await _bluPlayerService.BluPlayer.Action(_skipAction);
+                        await _bluPlayerService.BluPlayer.Action(SkipActionUrl);
                     }
                 }
             }
@@ -552,13 +511,13 @@ public partial class PlayerViewModel : BaseRefreshViewModel, IDisposable
             {
                 if (_bluPlayerService.BluPlayer != null)
                 {
-                    if (_backAction == null)
+                    if (BackActionUrl == null)
                     {
                         await _bluPlayerService.BluPlayer.Back();
                     }
                     else
                     {
-                        await _bluPlayerService.BluPlayer.Action(_backAction);
+                        await _bluPlayerService.BluPlayer.Action(BackActionUrl);
                     }
                 }
             }

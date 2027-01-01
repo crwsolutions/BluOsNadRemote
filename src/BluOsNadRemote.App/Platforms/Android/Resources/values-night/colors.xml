@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Night override for the status bar only: keep it aligned with the dark page
+	     background (DarkPageBackground in Colors.xaml). colorPrimary/colorAccent keep
+	     the Material 3 values from values/colors.xml. -->
+	<color name="colorPrimaryDark">#212121</color>
+</resources>

@@ -2,7 +2,9 @@
 <resources>
     <!-- Legacy Android/MaterialComponents aliases still used by some platform surfaces. -->
     <color name="colorPrimary">#004C39</color>
-    <color name="colorPrimaryDark">#1A1D1B</color>
+    <!-- Status bar follows colorPrimaryDark under the MaterialComponents theme; keep it
+         aligned with the page background (LightPageBackground in Colors.xaml). -->
+    <color name="colorPrimaryDark">#E1E1E1</color>
     <color name="colorAccent">#D9F5F2</color>
     <color name="colorActionMenuTextColor">#FFFFFF</color>
 

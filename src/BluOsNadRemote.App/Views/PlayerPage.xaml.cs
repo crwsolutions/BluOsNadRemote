@@ -8,14 +8,14 @@ public partial class PlayerPage : BaseContentPage
     partial void PreConstruct() => InitializeComponent();
 
 #if IOS
-    protected override async void OnAppearing()
+    protected override async void OnNavigatedTo(NavigatedToEventArgs args)
     {
         // HACK: On iOS, after navigating back, the page retains its previous scroll position
         // and does not automatically scroll back to the top. Adding a short delay ensures layout
         // completes before scrolling to 0.
         await Task.Delay(50);
 
-        base.OnAppearing(); // Let the page layout start
+        base.OnNavigatedTo(args); // Let the page layout start
     }
 #endif
 

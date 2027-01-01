@@ -20,6 +20,10 @@ public partial class MusicContentEntryViewModel
 
     public bool HasImage => Entry.ImageUri != null;
 
+    // The thumbnail sits in its own column (with the play overlay) when the item is playable;
+    // otherwise it is shown inline next to the text.
+    public bool ShowInlineThumbnail => HasImage && !IsPlayableAndResolvable;
+
     public bool HasContextMenu => Entry.HasContextMenu;
 
     [RelayCommand]

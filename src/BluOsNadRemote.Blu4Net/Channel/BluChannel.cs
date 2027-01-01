@@ -76,7 +76,7 @@ public sealed class BluChannel
 
     private async Task<T> SendRequest<T>(Func<XmlReader, T> deserialize, Uri requestUri, TimeSpan timeout, CancellationToken cancellationToken)
     {
-        var xml = await SendRequest(requestUri, timeout, cancellationToken);
+        var xml = await SendRequest(requestUri, timeout, cancellationToken).ConfigureAwait(false);
 
         using var reader = XmlReader.Create(new StringReader(xml));
         reader.MoveToContent();

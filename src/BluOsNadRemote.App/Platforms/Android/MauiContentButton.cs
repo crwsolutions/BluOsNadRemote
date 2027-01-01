@@ -24,7 +24,6 @@ public class MauiContentButton : MaterialCardView
     readonly FrameLayout _contentHost;
     readonly int _defaultBackground;
     readonly ColorStateList? _defaultStrokeColor;
-    readonly int _defaultStrokeWidth;
     readonly float _defaultRadius;
 
     public IContentButton? CrossPlatformLayout { get; set; }
@@ -44,7 +43,6 @@ public class MauiContentButton : MaterialCardView
 
         _defaultBackground = CardBackgroundColor?.DefaultColor ?? 0;
         _defaultStrokeColor = StrokeColorStateList;
-        _defaultStrokeWidth = StrokeWidth;
         _defaultRadius = Radius;
 
         _contentHost = new FrameLayout(context!)
@@ -76,7 +74,9 @@ public class MauiContentButton : MaterialCardView
     public void UpdateChrome(MauiColor? color, double width, int cornerRadius)
     {
         SetStrokeColor(color is null ? _defaultStrokeColor : ColorStateList.ValueOf(ToPlatformColor(color)));
-        StrokeWidth = width < 0 ? _defaultStrokeWidth : (int)Math.Round(width * Density);
+        // The Material 3 card style gives MaterialCardView a default outline stroke; the button
+        // has no border unless the app asks for one, so an unset width means zero, not the theme default.
+        StrokeWidth = width < 0 ? 0 : (int)Math.Round(width * Density);
         Radius = cornerRadius < 0 ? _defaultRadius : cornerRadius * Density;
     }
 

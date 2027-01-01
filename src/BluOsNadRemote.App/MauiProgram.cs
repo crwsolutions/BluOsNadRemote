@@ -3,6 +3,7 @@ using BluOsNadRemote.App.Handlers;
 using BluOsNadRemote.App.Repositories;
 using BluOsNadRemote.App.Services;
 using CommunityToolkit.Maui;
+using Microsoft.Maui.Handlers;
 
 namespace BluOsNadRemote.App;
 
@@ -20,6 +21,10 @@ public static class MauiProgram
             {
                 handlers.AddHandler<IContentButton, ContentButtonHandler>();
                 handlers.AddHandler<ContentButton, ContentButtonHandler>();
+                // UseMaterial3 resolves Slider to the Material slider (SliderHandler2), whose thick
+                // M3 track and thumb do not fit the player UI; an exact registration wins over that
+                // default, so keep the classic slider handler.
+                handlers.AddHandler<Slider, SliderHandler>();
             })
             .ConfigurePreferences()
             .ConfigureRepositories()

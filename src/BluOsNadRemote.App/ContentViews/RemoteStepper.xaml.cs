@@ -1,6 +1,5 @@
 namespace BluOsNadRemote.App.ContentViews;
 
-[XamlCompilation(XamlCompilationOptions.Compile)]
 public partial class RemoteStepper : ContentView
 {
     public static readonly BindableProperty ValueProperty =

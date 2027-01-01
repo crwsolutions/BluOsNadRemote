@@ -2,17 +2,17 @@
 
 public class BaseContentPage : ContentPage
 {
-    protected override void OnAppearing()
+    protected override void OnNavigatedTo(NavigatedToEventArgs args)
     {
         var viewmodel = BindingContext as BaseRefreshViewModel;
 
         if (viewmodel?.IsBusy == false)
         {
-            Debug.WriteLine("protected override void OnAppearing");
+            Debug.WriteLine("protected override void OnNavigatedTo");
             viewmodel.IsBusy = true;
         }
 
-        base.OnAppearing();
+        base.OnNavigatedTo(args);
     }
 
     protected override async void OnDisappearing()

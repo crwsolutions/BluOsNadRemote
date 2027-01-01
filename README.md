@@ -10,7 +10,7 @@ Like the official BluOS Controller this app serves as a universal remote for all
 Features on top of that an advanced tab to send specific NAD Electronics Txxx ethernet (RS232) commands.
 
 # How to contribute
-Make sure you have your Visual Studio and .NET 8 environment set up for .NET MAUI development.
+Make sure you have your Visual Studio and .NET 11 environment set up for .NET MAUI development.
 
 This app is build very straight forward. So it should not be to hard to contribute. However it's heavily dependent on the following packages:
 - [Blu4Net](https://github.com/roblans/Blu4Net), managing the layer between the app and the players

@@ -4,8 +4,6 @@ using BluOsNadRemote.App.Repositories;
 using BluOsNadRemote.App.Services;
 using CommunityToolkit.Maui;
 
-[assembly: XamlCompilation(XamlCompilationOptions.Compile)]
-
 namespace BluOsNadRemote.App;
 
 public static class MauiProgram

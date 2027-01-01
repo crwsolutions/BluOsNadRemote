@@ -1,0 +1,44 @@
+# Set default behaviour: normalize line endings to LF on check-in,
+# let git decide on checkout (respects core.autocrlf).
+* text=auto
+
+# Explicitly mark known binary files
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.sfd    binary
+*.ttf    binary
+*.woff   binary
+*.woff2  binary
+*.eot    binary
+
+# Text files — enforce LF
+*.cs              text eol=lf
+*.csproj          text eol=lf
+*.slnx            text eol=lf
+*.sln             text eol=lf
+*.props           text eol=lf
+*.targets         text eol=lf
+*.xaml            text eol=lf
+*.json            text eol=lf
+*.http            text eol=lf
+*.xml             text eol=lf
+*.md              text eol=lf
+*.yml             text eol=lf
+*.yaml            text eol=lf
+*.sh              text eol=lf
+*.resx            text eol=lf
+*.txt             text eol=lf
+*.plist           text eol=lf
+*.xcprivacy       text eol=lf
+*.appxmanifest    text eol=lf
+*.manifest        text eol=lf
+*.editorconfig    text eol=lf
+.gitignore        text eol=lf
+.gitattributes    text eol=lf
+
+# Windows batch files must stay CRLF
+*.cmd             text eol=crlf
+*.bat             text eol=crlf

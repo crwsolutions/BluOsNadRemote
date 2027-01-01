@@ -242,11 +242,11 @@ public sealed class BluPlayer
 
     public async Task<AddSlaveResponse> AddSlave(BluPlayer slave)
     {
-        return await AddSlave(slave, createStereoPair: false);
+        return await AddSlave(slave, createStereoPair: false).ConfigureAwait(false);
     }
     public async Task<AddSlaveResponse> AddSlave(BluPlayer slave, bool createStereoPair)
     {
-        return await AddSlave(slave, createStereoPair: createStereoPair, ChannelMode.Right);
+        return await AddSlave(slave, createStereoPair: createStereoPair, ChannelMode.Right).ConfigureAwait(false);
     }
     public async Task<AddSlaveResponse> AddSlave(BluPlayer slave, bool createStereoPair, ChannelMode slaveChannel, string groupName = null)
     {
@@ -257,7 +257,7 @@ public sealed class BluPlayer
             throw new ArgumentException("Cannot add self as slave", nameof(slave));
         }
 
-        SyncStatusResponse syncStatus = await _channel.GetSyncStatus();
+        SyncStatusResponse syncStatus = await _channel.GetSyncStatus().ConfigureAwait(false);
         if (syncStatus.Master != null)
         {
             throw new ArgumentException("Cannot add slave to slave", nameof(slave));
@@ -268,7 +268,7 @@ public sealed class BluPlayer
             throw new ArgumentException($"Player '{slave.Name}' is already a slave", nameof(slave));
         }
 
-        return await _channel.AddSlave(slave.Endpoint.Host, slave.Endpoint.Port, createStereoPair, slaveChannel, groupName);
+        return await _channel.AddSlave(slave.Endpoint.Host, slave.Endpoint.Port, createStereoPair, slaveChannel, groupName).ConfigureAwait(false);
     }
 
     public async Task<GroupingState> GetGroupingState()
@@ -286,7 +286,7 @@ public sealed class BluPlayer
             throw new ArgumentException("Cannot remove self as slave", nameof(slave));
         }
 
-        SyncStatusResponse syncStatus = await _channel.GetSyncStatus();
+        SyncStatusResponse syncStatus = await _channel.GetSyncStatus().ConfigureAwait(false);
 
         bool isSyncSlave = syncStatus.Slave?.Any(s => s.Address == slave.Endpoint.Host) == true;
         bool isFixedGroupSlave = syncStatus.ZoneSlave?.Address == slave.Endpoint.Host == true;
@@ -296,21 +296,21 @@ public sealed class BluPlayer
             throw new ArgumentException($"Player '{slave.Name}' is not a slave", nameof(slave));
         }
 
-        return await _channel.RemoveSlave(slave.Endpoint.Host, slave.Endpoint.Port);
+        return await _channel.RemoveSlave(slave.Endpoint.Host, slave.Endpoint.Port).ConfigureAwait(false);
     }
 
     public async Task<SyncStatusResponse> ZoneUngroup()
     {
-        SyncStatusResponse syncStatus = await _channel.GetSyncStatus();
+        SyncStatusResponse syncStatus = await _channel.GetSyncStatus().ConfigureAwait(false);
 
         if (syncStatus.IsZoneController == false)
         {
             throw new ArgumentException("Player is not a zone controller");
         }
 
-        await _channel.ActionURL(syncStatus.ZoneUngroupUrl);
+        await _channel.ActionURL(syncStatus.ZoneUngroupUrl).ConfigureAwait(false);
 
-        return await _channel.GetSyncStatus();
+        return await _channel.GetSyncStatus().ConfigureAwait(false);
     }
 
     public async Task<string> Action(string actionUri)

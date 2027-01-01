@@ -38,8 +38,24 @@ public partial class QueueViewModel : BaseRefreshViewModel, IAsyncDisposable, IQ
         Debug.WriteLine("Selected:" + value);
         if (value != null && !IsBusy && CurrentSong != value.ID)
         {
-            var t = _bluPlayerService.BluPlayer!.Play(value.ID);
-            var x = t.Result;
+            // Never block the UI thread on the play request (.Result deadlocks against
+            // BluChannel's continuations); start it fire-and-forget with error handling.
+            _ = PlaySongAsync(value.ID);
+        }
+    }
+
+    private async Task PlaySongAsync(int id)
+    {
+        try
+        {
+            if (_bluPlayerService.BluPlayer != null)
+            {
+                await _bluPlayerService.BluPlayer.Play(id);
+            }
+        }
+        catch (Exception exception)
+        {
+            Debug.WriteLine(exception);
         }
     }
 

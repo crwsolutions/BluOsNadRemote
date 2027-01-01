@@ -229,24 +229,49 @@ public sealed class StatusResponse : ILongPollingResponse
                 return new ActionsArray();
             }
 
-            while (reader.Read())
+            // Same handled-pattern as StatusResponse.Read: Skip() leaves the reader on the
+            // node after the skipped element, so after a Skip() the loop must not Read() again.
+            var handled = false;
+            while (true)
             {
-                if (reader.NodeType != XmlNodeType.Element)
+                if (!handled)
                 {
-                    if (reader.NodeType == XmlNodeType.EndElement)
+                    if (!reader.Read())
                     {
                         break;
                     }
+                }
+                handled = false;
+
+                if (reader.NodeType == XmlNodeType.EndElement)
+                {
+                    break;
+                }
+
+                if (reader.NodeType != XmlNodeType.Element)
+                {
                     continue;
                 }
 
                 if (reader.LocalName == "action")
                 {
                     actions.Add(Action.Read(reader));
+
+                    // Action.Read only reads attributes, leaving the reader on the start
+                    // element. Non-self-closing <action></action> elements (as emitted by
+                    // e.g. Tidal firmware) must be consumed here, otherwise the loop would
+                    // end on their EndElement and drop every remaining action. Skip() then
+                    // leaves the reader on the next node, so mark this pass as handled.
+                    if (!reader.IsEmptyElement)
+                    {
+                        reader.Skip();
+                        handled = true;
+                    }
                 }
                 else
                 {
                     reader.Skip();
+                    handled = true;
                 }
             }
 

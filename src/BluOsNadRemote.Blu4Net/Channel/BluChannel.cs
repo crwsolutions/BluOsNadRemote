@@ -463,23 +463,27 @@ public sealed class BluChannel
             _ => throw new InvalidOperationException($"Encountered invalid xml root element <{reader.LocalName}>")
         };
 
-        Uri uri;
-
-        if (Uri.TryCreate(playURL, UriKind.Absolute, out var absoluteUri) && absoluteUri.Host.Length > 0)
-        {
-            uri = absoluteUri;
-        }
-        else
-        {
-            uri = new Uri(Endpoint, playURL);
-        }
-
-        return await SendRequest(ReadPlayURL, uri).ConfigureAwait(false);
+        return await SendRequest(ReadPlayURL, ResolveUri(playURL)).ConfigureAwait(false);
     }
 
     public Task<ActionResponse> ActionURL(string actionURL)
     {
-        return SendRequest(ActionResponse.Read, new Uri(actionURL));
+        return SendRequest(ActionResponse.Read, ResolveUri(actionURL));
+    }
+
+    /// <summary>
+    /// Resolves a player-provided URL (play, action or zone-ungroup URL) against this channel's
+    /// endpoint: absolute URLs are used as-is, relative ones (e.g. "/Action?service=Tidal&amp;skip=1")
+    /// are combined with the endpoint.
+    /// </summary>
+    internal Uri ResolveUri(string value)
+    {
+        if (Uri.TryCreate(value, UriKind.Absolute, out var absoluteUri) && absoluteUri.Host.Length > 0)
+        {
+            return absoluteUri;
+        }
+
+        return new Uri(Endpoint, value);
     }
 
     public Task<BrowseContentResponse> BrowseContent(string key = null, string query = null)

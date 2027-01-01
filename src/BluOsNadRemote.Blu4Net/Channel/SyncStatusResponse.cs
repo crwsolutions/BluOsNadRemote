@@ -73,20 +73,42 @@ public sealed class SyncStatusResponse : ILongPollingResponse
 
         var slaves = new List<Slave>();
 
-        while (reader.Read())
+        // Same handled-pattern as StatusResponse.Read: Skip() leaves the reader on the
+        // node after the skipped element, so after a Skip() the loop must not Read() again.
+        // Slave.Read/ZoneSlave.Read only read attributes and leave the reader on the start
+        // element, so a non-self-closing <slave></slave> must be consumed here — otherwise
+        // the loop would end on its EndElement and drop every remaining element.
+        // (Master.Read consumes its text itself and needs no such handling.)
+        var handled = false;
+        while (true)
         {
-            if (reader.NodeType != XmlNodeType.Element)
+            if (!handled)
             {
-                if (reader.NodeType == XmlNodeType.EndElement)
+                if (!reader.Read())
                 {
                     break;
                 }
+            }
+            handled = false;
+
+            if (reader.NodeType == XmlNodeType.EndElement)
+            {
+                break;
+            }
+
+            if (reader.NodeType != XmlNodeType.Element)
+            {
                 continue;
             }
 
             if (reader.LocalName == "slave")
             {
                 slaves.Add(BluOsNadRemote.Blu4Net.Channel.Slave.Read(reader));
+                if (!reader.IsEmptyElement)
+                {
+                    reader.Skip();
+                    handled = true;
+                }
             }
             else if (reader.LocalName == "master")
             {
@@ -95,10 +117,16 @@ public sealed class SyncStatusResponse : ILongPollingResponse
             else if (reader.LocalName == "zoneSlave")
             {
                 response.ZoneSlave = ZoneSlave.Read(reader);
+                if (!reader.IsEmptyElement)
+                {
+                    reader.Skip();
+                    handled = true;
+                }
             }
             else
             {
                 reader.Skip();
+                handled = true;
             }
         }
 

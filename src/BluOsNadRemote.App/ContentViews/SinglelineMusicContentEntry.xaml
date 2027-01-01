@@ -4,18 +4,12 @@
              xmlns:vm="clr-namespace:BluOsNadRemote.App.ViewModels"
              x:Class="BluOsNadRemote.App.ContentViews.SinglelineMusicContentEntry"
              x:DataType="vm:MusicContentEntryViewModel">
-    <Grid ColumnDefinitions="Auto,*,Auto" Style="{StaticResource ListItemContainer}">
+    <Grid ColumnDefinitions="Auto,*">
 
         <!-- Thumbnail -->
-        <Image IsVisible="{Binding HasImage, Mode=OneTime}" Source="{Binding Entry.ImageUri, Mode=OneTime}" Style="{DynamicResource ListItemImageStyle}" />
-        <Button IsVisible="{Binding IsPlayableAndResolvable, Mode=OneTime}" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BrowseViewModel}}, Path=PlayCommand, Mode=OneTime, x:DataType='vm:BrowseViewModel'}" CommandParameter="{Binding Entry, Mode=OneTime}" Text="x"  Style="{DynamicResource ListItemGlyphOverlayButtonStyle}" />
+        <Image IsVisible="{Binding ShowInlineThumbnail, Mode=OneTime}" Source="{Binding Entry.ImageUri, Mode=OneTime}" Style="{DynamicResource ListItemImageStyle}" />
 
         <!-- Text -->
         <Label Grid.Column="1" Text="{Binding Entry.Name, Mode=OneTime}" Style="{DynamicResource ListItemTextStyle}" />
-
-        <!-- More... -->
-        <Button Grid.Column="2" Text="h" IsVisible="{Binding HasContextMenu, Mode=OneTime}"
-                Command="{Binding DisplayActionSheetCommand, Mode=OneTime}" 
-                Style="{DynamicResource ListItemActionSheetButtonStyle}" />
     </Grid>
 </ContentView>

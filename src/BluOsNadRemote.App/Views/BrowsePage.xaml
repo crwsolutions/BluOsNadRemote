@@ -47,15 +47,45 @@
 
     <ContentPage.Resources>
         <DataTemplate x:Key="SinglelineTemplate" x:DataType="vm:MusicContentEntryViewModel">
-            <cv:MaterialButton Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BrowseViewModel}}, Path=PresetTappedCommand, Mode=OneTime, x:DataType='vm:BrowseViewModel'}" CommandParameter="{Binding ., Mode=OneTime, x:DataType='vm:MusicContentEntryViewModel'}">
-                <cv:SinglelineMusicContentEntry />
-            </cv:MaterialButton>
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8">
+                <!-- Playable: thumbnail with play overlay in its own column -->
+                <Grid Grid.Column="0" IsVisible="{Binding IsPlayableAndResolvable, Mode=OneTime}">
+                    <Image IsVisible="{Binding HasImage, Mode=OneTime}" Source="{Binding Entry.ImageUri, Mode=OneTime}" Style="{DynamicResource ListItemImageStyle}" />
+                    <Button Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BrowseViewModel}}, Path=PlayCommand, Mode=OneTime, x:DataType='vm:BrowseViewModel'}"
+                            CommandParameter="{Binding Entry, Mode=OneTime}"
+                            Text="x" Style="{DynamicResource ListItemGlyphOverlayButtonStyle}" />
+                </Grid>
+                <!-- Row tap: inline thumbnail (when not playable) + text -->
+                <controls:ContentButton Grid.Column="1" Background="Transparent" CornerRadius="0"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BrowseViewModel}}, Path=PresetTappedCommand, Mode=OneTime, x:DataType='vm:BrowseViewModel'}"
+                    CommandParameter="{Binding ., Mode=OneTime, x:DataType='vm:MusicContentEntryViewModel'}">
+                    <cv:SinglelineMusicContentEntry />
+                </controls:ContentButton>
+                <Button Grid.Column="2" Text="h" IsVisible="{Binding HasContextMenu, Mode=OneTime}"
+                        Command="{Binding DisplayActionSheetCommand, Mode=OneTime}"
+                        Style="{DynamicResource ListItemActionSheetButtonStyle}" />
+            </Grid>
         </DataTemplate>
 
         <DataTemplate x:Key="MultilineTemplate" x:DataType="vm:MusicContentEntryViewModel">
-            <cv:MaterialButton Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BrowseViewModel}}, Path=PresetTappedCommand, Mode=OneTime, x:DataType='vm:BrowseViewModel'}" CommandParameter="{Binding ., Mode=OneTime, x:DataType='vm:MusicContentEntryViewModel'}">
-                <cv:MultilineMusicContentEntry />
-            </cv:MaterialButton>
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8">
+                <!-- Playable: thumbnail with play overlay in its own column -->
+                <Grid Grid.Column="0" IsVisible="{Binding IsPlayableAndResolvable, Mode=OneTime}">
+                    <Image IsVisible="{Binding HasImage, Mode=OneTime}" Source="{Binding Entry.ImageUri, Mode=OneTime}" Style="{DynamicResource ListItemImageStyle}" />
+                    <Button Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BrowseViewModel}}, Path=PlayCommand, Mode=OneTime, x:DataType='vm:BrowseViewModel'}"
+                            CommandParameter="{Binding Entry, Mode=OneTime}"
+                            Text="x" Style="{DynamicResource ListItemGlyphOverlayButtonStyle}" />
+                </Grid>
+                <!-- Row tap: inline thumbnail (when not playable) + text -->
+                <controls:ContentButton Grid.Column="1" Background="Transparent" CornerRadius="0"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BrowseViewModel}}, Path=PresetTappedCommand, Mode=OneTime, x:DataType='vm:BrowseViewModel'}"
+                    CommandParameter="{Binding ., Mode=OneTime, x:DataType='vm:MusicContentEntryViewModel'}">
+                    <cv:MultilineMusicContentEntry />
+                </controls:ContentButton>
+                <Button Grid.Column="2" Text="h" IsVisible="{Binding HasContextMenu, Mode=OneTime}"
+                        Command="{Binding DisplayActionSheetCommand, Mode=OneTime}"
+                        Style="{DynamicResource ListItemActionSheetButtonStyle}" />
+            </Grid>
         </DataTemplate>
         <controls:ItemsListViewMultilineTemplateSelector x:DataType="vm:MusicContentEntryViewModel" x:Key="MultilineSelector" Singleline="{StaticResource SinglelineTemplate}" Multiline="{StaticResource MultilineTemplate}" />
     </ContentPage.Resources>

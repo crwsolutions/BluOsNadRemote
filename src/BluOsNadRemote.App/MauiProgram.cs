@@ -1,4 +1,6 @@
-﻿using BluOsNadRemote.App.Repositories;
+﻿using BluOsNadRemote.App.Controls;
+using BluOsNadRemote.App.Handlers;
+using BluOsNadRemote.App.Repositories;
 using BluOsNadRemote.App.Services;
 using CommunityToolkit.Maui;
 
@@ -15,6 +17,11 @@ public static class MauiProgram
             .UseMauiCommunityToolkit(options =>
             {
                 options.SetShouldEnableSnackbarOnWindows(true);
+            })
+            .ConfigureMauiHandlers(handlers =>
+            {
+                handlers.AddHandler<IContentButton, ContentButtonHandler>();
+                handlers.AddHandler<ContentButton, ContentButtonHandler>();
             })
             .ConfigurePreferences()
             .ConfigureRepositories()

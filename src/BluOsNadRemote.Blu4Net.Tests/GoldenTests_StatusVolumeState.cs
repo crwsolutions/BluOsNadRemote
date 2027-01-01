@@ -166,6 +166,57 @@ public class StatusResponseTests
         Assert.Equal("ban", ban.Name);
         Assert.Equal("/Action?service=Slacker&ban=4799148", ban.Url);
     }
+
+    [Fact]
+    public void Read_WithNonSelfClosingActions_AllActionsParsed()
+    {
+        // Tidal firmware emits <action ...></action> instead of <action ... />;
+        // the parser must not stop at the first action's EndElement.
+        using var reader = Fixture.CreateReader("""
+            <?xml version="1.0" encoding="UTF-8"?>
+            <status etag="417288cdbdfd4bd2674bb625bea087c1">
+                <state>stream</state>
+                <actions>
+                    <action name="back" state="0"></action>
+                    <action name="skip" url="/Action?service=Tidal&amp;skip=22563728" state="0"></action>
+                </actions>
+            </status>
+            """);
+        var response = StatusResponse.Read(reader);
+
+        Assert.Equal(2, response.Actions.Items.Length);
+        Assert.Equal("back", response.Actions.Items[0].Name);
+        Assert.Null(response.Actions.Items[0].Url);
+        Assert.Equal("skip", response.Actions.Items[1].Name);
+        Assert.Equal("/Action?service=Tidal&skip=22563728", response.Actions.Items[1].Url);
+    }
+
+    [Fact]
+    public void Read_MinifiedTidalRadioStatus_ActionsAndFieldsParsed()
+    {
+        // Verbatim minified /Status response from Tidal radio firmware: no whitespace
+        // between elements and non-self-closing <action></action> tags.
+        using var reader = Fixture.CreateReader("""
+            <status etag="19c1c373186d775fb367dc3cdead35d9"><actions><action name="back" state="0"></action><action name="skip" url="/Action?service=Tidal&amp;skip=101341700" state="0"></action></actions><album>Regenbogenfarben</album><albumid>101341699</albumid><artist>Kerstin Ott</artist><artistid>7300556</artistid><canMovePlayback>true</canMovePlayback><canSeek>1</canSeek><currentImage>/Artwork?service=Tidal&amp;albumid=101341699</currentImage><cursor>0</cursor><db>-26.3</db><image>/Artwork?service=Tidal&amp;albumid=101341699</image><indexing>0</indexing><mid>23</mid><mode>1</mode><mute>0</mute><notifyurl>/update?12</notifyurl><pid>774</pid><prid>0</prid><quality>cd</quality><repeat>2</repeat><secs>43</secs><service>Tidal</service><serviceIcon>/Sources/images/TidalIcon.png</serviceIcon><serviceName>TIDAL</serviceName><serviceType>CloudService</serviceType><shuffle>0</shuffle><sid>9</sid><sleep></sleep><song>0</song><songid>Tidal:101341700</songid><state>stream</state><stationImage>/Artwork?service=Tidal&amp;albumid=22563723</stationImage><streamFormat>FLAC 16/44.1</streamFormat><streamUrl>Tidal:radio:track/22563728</streamUrl><syncStat>105</syncStat><title1>Atemlos durch die Nacht Radio</title1><title2>Kerstin Ott • Regenbogenfarben</title2><totlen>226</totlen><twoline_title1>Atemlos durch die Nacht Radio</twoline_title1><twoline_title2>Regenbogenfarben • Kerstin Ott</twoline_title2><volume>41</volume></status>
+            """);
+        var response = StatusResponse.Read(reader);
+
+        Assert.Equal(2, response.Actions.Items.Length);
+        Assert.Equal("back", response.Actions.Items[0].Name);
+        Assert.Null(response.Actions.Items[0].Url);
+        Assert.Equal("skip", response.Actions.Items[1].Name);
+        Assert.Equal("/Action?service=Tidal&skip=101341700", response.Actions.Items[1].Url);
+
+        Assert.Equal("stream", response.State);
+        Assert.Equal("Atemlos durch die Nacht Radio", response.Title1);
+        Assert.Equal("Kerstin Ott • Regenbogenfarben", response.Title2);
+        Assert.Equal("Tidal:101341700", response.SongID);
+        Assert.Equal(1, response.CanSeek);
+        Assert.Equal(43, response.Seconds);
+        Assert.Equal(226, response.TotalLength);
+        Assert.Equal("FLAC 16/44.1", response.StreamFormat);
+        Assert.Equal("Tidal:radio:track/22563728", response.StreamUrl);
+    }
 }
 
 public class SyncStatusResponseTests
@@ -232,6 +283,46 @@ public class SyncStatusResponseTests
 
         Assert.Empty(response.Slave);
         Assert.Null(response.Master);
+    }
+
+    [Fact]
+    public void Read_NonSelfClosingSlavesAndZoneSlave_AllElementsParsed()
+    {
+        // Non-self-closing <slave></slave>/<zoneSlave></zoneSlave> tags: the parser must not
+        // stop at the first child's EndElement and drop the remaining elements.
+        using var reader = Fixture.CreateReader("""
+            <SyncStatus etag="7" zoneController="true">
+                <master port="11000">192.168.1.100</master>
+                <slave port="11000" id="192.168.1.153"></slave>
+                <slave port="11000" id="192.168.1.234"></slave>
+                <zoneSlave id="192.168.1.51" port="11001" zoneSlave="true" channelName="Right" name="Living Room Right" model="C700" modelName="C 700"></zoneSlave>
+            </SyncStatus>
+            """);
+        var response = SyncStatusResponse.Read(reader);
+
+        Assert.NotNull(response.Master);
+        Assert.Equal("192.168.1.100", response.Master.Address);
+        Assert.Equal(2, response.Slave.Length);
+        Assert.Equal("192.168.1.153", response.Slave[0].Address);
+        Assert.Equal("192.168.1.234", response.Slave[1].Address);
+        Assert.NotNull(response.ZoneSlave);
+        Assert.Equal("192.168.1.51", response.ZoneSlave.Address);
+        Assert.Equal(ChannelMode.Right, response.ZoneSlave.ChannelMode);
+    }
+
+    [Fact]
+    public void Read_MinifiedNonSelfClosingSlaves_AllElementsParsed()
+    {
+        // Same as above, minified (no whitespace between elements).
+        using var reader = Fixture.CreateReader("""<SyncStatus etag="7"><master port="11000">192.168.1.100</master><slave port="11000" id="192.168.1.153"></slave><slave port="11000" id="192.168.1.234"></slave><zoneSlave id="192.168.1.51" port="11001" zoneSlave="true" channelName="Right" name="Living Room Right" model="C700" modelName="C 700"></zoneSlave></SyncStatus>""");
+        var response = SyncStatusResponse.Read(reader);
+
+        Assert.NotNull(response.Master);
+        Assert.Equal("192.168.1.100", response.Master.Address);
+        Assert.Equal(2, response.Slave.Length);
+        Assert.Equal("192.168.1.234", response.Slave[1].Address);
+        Assert.NotNull(response.ZoneSlave);
+        Assert.Equal("Living Room Right", response.ZoneSlave.Name);
     }
 
     [Fact]

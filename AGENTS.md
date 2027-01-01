@@ -29,8 +29,8 @@ dotnet test src/BluOsNadRemote.Blu4Net.Tests   # xUnit v3 golden/unit tests for 
 - This project uses `<MauiXamlInflator>SourceGen</MauiXamlInflator>` together with `<MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>`. Therefore `x:DataType` is mandatory for all bindings. Never generate bindings without `x:DataType`, and never fall back to runtime-only bindings.
 
 ### .NET and Language Version
-- Target .NET 10 exclusively (SDK pinned via `global.json`, `rollForward: disable`)
-- App targets: `net10.0-android`, `net10.0-ios`, `net10.0-windows10.0.19041.0` (Windows is added conditionally on Windows dev machines)
+- Target .NET 11 exclusively
+- App targets: `net11.0-android`, `net11.0-ios`, `net11.0-windows10.0.19041.0` (Windows is added conditionally on Windows dev machines)
 - Use modern C# features (primary constructors, records, collection expressions); the App project sets `<LangVersion>preview</LangVersion>` (required for MVVM toolkit warnings)
 - Enable nullable reference types (`<Nullable>enable</Nullable>`)
 
@@ -142,7 +142,7 @@ src/
 │   ├── ViewModels/               # PlayerViewModel, BrowseViewModel, ... (CommunityToolkit.MVVM + SourceDepend)
 │   └── Views/                    # Pages (all derive from BaseContentPage)
 │
-├── BluOsNadRemote.Blu4Net/       # BluOS protocol library (plain .NET 10, no MAUI)
+├── BluOsNadRemote.Blu4Net/       # BluOS protocol library (plain .NET 11, no MAUI)
 │   ├── Channel/                  # Hand-written XmlReader parsers for each SOVI response
 │   ├── BluPlayer.cs              # Player connection, status, actions (HTTP + long polling)
 │   ├── BluEnvironment.cs         # LSDP network discovery (LsdpDiscoverer) + endpoint resolution
@@ -150,7 +150,7 @@ src/
 │
 ├── BluOsNadRemote.Blu4Net.Tests/ # xUnit v3 tests (golden tests over TestData/*.xml)
 │
-└── BluOsNadRemote.Nad4Net/       # NAD Txxx telnet (RS232) library (plain .NET 10, no MAUI)
+└── BluOsNadRemote.Nad4Net/       # NAD Txxx telnet (RS232) library (plain .NET 11, no MAUI)
 │   ├── NadRemote.cs              # Telnet client: connect, command changes, command send
 │   ├── Model/                    # Command list model
 │   └── Extensions/

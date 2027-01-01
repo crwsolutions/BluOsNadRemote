@@ -79,8 +79,12 @@ public partial class QueueViewModel : BaseRefreshViewModel, IAsyncDisposable, IQ
             var asyncPages = _bluPlayerService.BluPlayer.PlayQueue.GetSongs(_numberOfItemsPerPage);
             _iterator = asyncPages.GetAsyncEnumerator();
 
+            // Stop right after the target page so LoadMoreDataAsync continues with the next page;
+            // never call MoveNextAsync in a loop condition, that would consume the page after
+            // the target and it would never be shown.
+            IReadOnlyCollection<PlayQueueSong>? targetSongs = null;
             var currentPage = -1;
-            while (await _iterator.MoveNextAsync() && currentPage < pageIndex)
+            while (await _iterator.MoveNextAsync())
             {
                 currentPage++;
                 if (currentPage < pageIndex)
@@ -89,9 +93,14 @@ public partial class QueueViewModel : BaseRefreshViewModel, IAsyncDisposable, IQ
                     continue;
                 }
 
-                var songs = _iterator.Current;
-                var i = currentPage * _numberOfItemsPerPage;
-                foreach (var song in songs)
+                targetSongs = _iterator.Current;
+                break;
+            }
+
+            if (targetSongs != null)
+            {
+                var i = pageIndex * _numberOfItemsPerPage;
+                foreach (var song in targetSongs)
                 {
                     Songs.Add(song);
 

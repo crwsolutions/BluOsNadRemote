@@ -109,7 +109,8 @@
 								SelectionMode="None" IsGrouped="True"
 								ItemTemplate="{StaticResource MultilineSelector}" 
 								RemainingItemsThreshold="5" 
-								RemainingItemsThresholdReachedCommand="{Binding GetMoreItemsCommand, Mode=OneTime}">
+								RemainingItemsThresholdReachedCommand="{Binding GetMoreItemsCommand, Mode=OneTime}"
+								ItemsUpdatingScrollMode="KeepScrollOffset">
                     <CollectionView.GroupHeaderTemplate>
                         <DataTemplate x:DataType="vm:MusicContentCategoryViewModel">
                             <Label Text="{Binding Name, Mode=OneTime}" Style="{DynamicResource ListHeaderTextStyle}" />

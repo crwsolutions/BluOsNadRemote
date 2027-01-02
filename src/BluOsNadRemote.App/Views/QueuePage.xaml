@@ -10,7 +10,11 @@
     <RefreshView Command="{Binding LoadDataCommand}" IsEnabled="True"
                  IsRefreshing="{Binding IsBusy, Mode=TwoWay}">
         <Grid Style="{StaticResource Body}">
+            <!-- KeepScrollOffset: MAUI 11.0.20+ jumps to item 0 on every collection update with the
+                 default KeepItemsInView mode (dotnet/maui#42246), which breaks incremental loading
+                 via RemainingItemsThreshold. -->
             <CollectionView x:Name="ItemsListView" ItemsSource="{Binding Songs}"
+                            ItemsUpdatingScrollMode="KeepScrollOffset"
                             SelectionMode="Single" SelectedItem="{Binding SelectedItem}"
                             RemainingItemsThreshold="5" RemainingItemsThresholdReachedCommand="{Binding LoadMoreDataCommand, Mode=OneTime}">
                 <CollectionView.ItemTemplate>

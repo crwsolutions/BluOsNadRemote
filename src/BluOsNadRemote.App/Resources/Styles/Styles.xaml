@@ -5,7 +5,7 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
 	<Style TargetType="ActivityIndicator">
-		<Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 	</Style>
 
 	<Style TargetType="IndicatorView">
@@ -14,7 +14,7 @@
 	</Style>
 
 	<Style TargetType="Border">
-		<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}" />
+		<Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource LightOutlineVariant}, Dark={StaticResource DarkOutlineVariant}}" />
 		<Setter Property="StrokeShape" Value="Rectangle"/>
 		<Setter Property="StrokeThickness" Value="1"/>
 	</Style>
@@ -24,8 +24,8 @@
 	</Style>
 
 	<Style TargetType="Button">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Primary}}" />
-		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource DarkOnPrimary}}" />
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14"/>
 		<Setter Property="CornerRadius" Value="8"/>
@@ -46,7 +46,7 @@
 	</Style>
 
 	<Style TargetType="CheckBox">
-		<Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 		<Setter Property="VisualStateManager.VisualStateGroups">
 			<VisualStateGroupList>
 				<VisualStateGroup x:Name="CommonStates">
@@ -62,7 +62,7 @@
 	</Style>
 
 	<Style TargetType="DatePicker">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 		<Setter Property="BackgroundColor" Value="Transparent" />
 		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14"/>
@@ -81,11 +81,11 @@
 	</Style>
 
 	<Style TargetType="Editor">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 		<Setter Property="BackgroundColor" Value="Transparent" />
 		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14" />
-		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}" />
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource LightOutline}, Dark={StaticResource DarkOutline}}" />
 		<Setter Property="VisualStateManager.VisualStateGroups">
 			<VisualStateGroupList>
 				<VisualStateGroup x:Name="CommonStates">
@@ -101,11 +101,11 @@
 	</Style>
 
 	<Style TargetType="Entry">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 		<Setter Property="BackgroundColor" Value="Transparent" />
 		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14" />
-		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}" />
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource LightOutline}, Dark={StaticResource DarkOutline}}" />
 		<Setter Property="VisualStateManager.VisualStateGroups">
 			<VisualStateGroupList>
 				<VisualStateGroup x:Name="CommonStates">
@@ -140,7 +140,7 @@
 	</Style>
 
 	<Style TargetType="Label">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 		<Setter Property="FontFamily" Value="OpenSansRegular" />
 		<Setter Property="FontSize" Value="14" />
 		<Setter Property="VisualStateManager.VisualStateGroups">
@@ -158,8 +158,8 @@
 	</Style>
 
 	<Style TargetType="Picker">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
-		<Setter Property="TitleColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray200}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+		<Setter Property="TitleColor" Value="{AppThemeBinding Light={StaticResource LightOnSurfaceVariant}, Dark={StaticResource DarkOnSurfaceVariant}}" />
 		<Setter Property="BackgroundColor" Value="Transparent" />
 		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14"/>
@@ -179,7 +179,7 @@
 	</Style>
 
 	<Style TargetType="ProgressBar">
-		<Setter Property="ProgressColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<Setter Property="ProgressColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 		<Setter Property="VisualStateManager.VisualStateGroups">
 			<VisualStateGroupList>
 				<VisualStateGroup x:Name="CommonStates">
@@ -197,7 +197,7 @@
 	<Style TargetType="RadioButton">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Margin" Value="12,6,6,0"/>
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14"/>
 		<Setter Property="VisualStateManager.VisualStateGroups">
@@ -219,9 +219,9 @@
 	</Style>
 
 	<Style TargetType="SearchBar">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
-		<Setter Property="PlaceholderColor" Value="{StaticResource Gray500}" />
-		<Setter Property="CancelButtonColor" Value="{StaticResource Gray500}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource LightOutline}, Dark={StaticResource DarkOutline}}" />
+		<Setter Property="CancelButtonColor" Value="{AppThemeBinding Light={StaticResource LightOutline}, Dark={StaticResource DarkOutline}}" />
 		<Setter Property="BackgroundColor" Value="Transparent" />
 		<Setter Property="FontFamily" Value="OpenSansRegular" />
 		<Setter Property="FontSize" Value="14" />
@@ -241,8 +241,8 @@
 	</Style>
 
 	<Style TargetType="SearchHandler">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
-		<Setter Property="PlaceholderColor" Value="{StaticResource Gray500}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+		<Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource LightOutline}, Dark={StaticResource DarkOutline}}" />
 		<Setter Property="BackgroundColor" Value="Transparent" />
 		<Setter Property="FontFamily" Value="OpenSansRegular" />
 		<Setter Property="FontSize" Value="14" />
@@ -269,9 +269,9 @@
 	</Style>
 
 	<Style TargetType="Slider">
-		<Setter Property="MinimumTrackColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
-		<Setter Property="MaximumTrackColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
-		<Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<Setter Property="MinimumTrackColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+		<Setter Property="MaximumTrackColor" Value="{AppThemeBinding Light={StaticResource LightSurfaceContainerHigh}, Dark={StaticResource DarkSurfaceContainerHigh}}" />
+		<Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 		<Setter Property="VisualStateManager.VisualStateGroups">
 			<VisualStateGroupList>
 				<VisualStateGroup x:Name="CommonStates">
@@ -293,7 +293,7 @@
 	</Style>
 
 	<Style TargetType="Switch">
-		<Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 		<Setter Property="ThumbColor" Value="{StaticResource White}" />
 		<Setter Property="VisualStateManager.VisualStateGroups">
 			<VisualStateGroupList>
@@ -307,13 +307,13 @@
 					</VisualState>
 					<VisualState x:Name="On">
 						<VisualState.Setters>
-							<Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Gray200}}" />
-							<Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+							<Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource SecondaryDark}}" />
+							<Setter Property="ThumbColor" Value="{StaticResource White}" />
 						</VisualState.Setters>
 					</VisualState>
 					<VisualState x:Name="Off">
 						<VisualState.Setters>
-							<Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray500}}" />
+							<Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource White}}" />
 						</VisualState.Setters>
 					</VisualState>
 				</VisualStateGroup>
@@ -322,7 +322,7 @@
 	</Style>
 
 	<Style TargetType="TimePicker">
-		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 		<Setter Property="Background" Value="Transparent"/>
 		<Setter Property="FontFamily" Value="OpenSansRegular"/>
 		<Setter Property="FontSize" Value="14"/>
@@ -346,30 +346,30 @@
 	</Style>
 
 	<Style TargetType="Shell" ApplyToDerivedTypes="True">
-		<!-- Navigation bar is black in both themes; white content keeps icons/title readable. -->
-		<Setter Property="Shell.BackgroundColor" Value="{StaticResource Black}" />
-		<Setter Property="Shell.ForegroundColor" Value="{StaticResource White}" />
-		<Setter Property="Shell.TitleColor" Value="{StaticResource White}" />
+		<!-- Design schema: top bar and tab bar share the surface-container-low color. -->
+		<Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightTopBar}, Dark={StaticResource DarkTopBar}}" />
+		<Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+		<Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 		<Setter Property="Shell.DisabledColor" Value="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray400}}" />
-		<Setter Property="Shell.UnselectedColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+		<Setter Property="Shell.UnselectedColor" Value="{AppThemeBinding Light={StaticResource LightOutline}, Dark={StaticResource DarkOutline}}" />
 		<Setter Property="Shell.NavBarHasShadow" Value="False" />
-		<Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light={StaticResource LightPageBackground}, Dark={StaticResource DarkPageBackground}}" />
-		<!-- Selected tab content is white on Android: the indicator pill is dark gray (colors.xml).
+		<Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light={StaticResource LightTopBar}, Dark={StaticResource DarkTopBar}}" />
+		<!-- Android selected tab icon sits on the primary-container pill (colors.xml);
 		     iOS keeps the accent on its native tab bar. -->
-		<Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={OnPlatform Android={StaticResource White}, Default={StaticResource Primary}}, Dark={StaticResource White}}" />
-		<Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={OnPlatform Android={StaticResource White}, Default={StaticResource Primary}}, Dark={StaticResource White}}" />
-		<Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+		<Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={OnPlatform Android={StaticResource White}, Default={StaticResource Primary}}, Dark={OnPlatform Android={StaticResource DarkOnPrimaryContainer}, Default={StaticResource PrimaryDark}}}" />
+		<Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+		<Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light={StaticResource LightOnSurfaceVariant}, Dark={StaticResource DarkOnSurfaceVariant}}" />
 	</Style>
 
 	<Style TargetType="NavigationPage">
-		<Setter Property="BarBackgroundColor" Value="{AppThemeBinding Light={StaticResource LightPageBackground}, Dark={StaticResource DarkPageBackground}}" />
-		<Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}" />
-		<Setter Property="IconColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}" />
+		<Setter Property="BarBackgroundColor" Value="{AppThemeBinding Light={StaticResource LightTopBar}, Dark={StaticResource DarkTopBar}}" />
+		<Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+		<Setter Property="IconColor" Value="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
 	</Style>
 
 	<Style TargetType="TabbedPage">
 		<Setter Property="BarBackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}" />
-		<Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 		<Setter Property="UnselectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray950}}" />
 		<Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
 	</Style>
@@ -391,7 +391,7 @@
                     </VisualState>
                     <VisualState Name="Selected">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Select}, Dark={StaticResource NadAccent}}" />
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Select}, Dark={StaticResource Gray600}}" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -403,7 +403,7 @@
     <Style x:Key="ListHeaderTextStyle" TargetType="Label">
         <Setter Property="Padding" Value="12,6,0,6" />
         <Setter Property="Margin" Value="0,0,0,8" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightSurfaceContainer}, Dark={StaticResource DarkSurfaceContainer}}"/>
     </Style>
 
     <Style x:Key="ListItemImageStyle" TargetType="Image">
@@ -432,7 +432,7 @@
     </Style>
 
     <Style x:Key="ListItemTextStyle" TargetType="Label">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
         <Setter Property="FontSize" Value="18"/>
         <Setter Property="LineBreakMode" Value="WordWrap"/>
         <Setter Property="MaxLines" Value="2"/>
@@ -442,7 +442,7 @@
     </Style>
 
     <Style x:Key="ListItemTitleTextStyle" TargetType="Label">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
         <Setter Property="FontSize" Value="16"/>
         <Setter Property="LineBreakMode" Value="WordWrap"/>
         <Setter Property="MaxLines" Value="1"/>
@@ -495,10 +495,10 @@
     </Style>
 
     <Style x:Key="GlyphButton" TargetType="Button">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray500}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurfaceVariant}, Dark={StaticResource DarkOnSurfaceVariant}}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="FontFamily" Value="CrwMedia"/>
-        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray900}}" />
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource LightOutline}, Dark={StaticResource DarkOutline}}" />
         <Setter Property="FontSize" Value="42"/>
         <Setter Property="VerticalOptions" Value="Center" />
         <Setter Property="HorizontalOptions" Value="Center" />
@@ -507,8 +507,8 @@
     <!--   Containers    -->
     <Style x:Key="DisplayContainer" TargetType="Border">
         <Setter Property="StrokeShape" Value="RoundRectangle 6"/>
-        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray500}}" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Black}}"/>
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource LightOutlineVariant}, Dark={StaticResource DarkOutlineVariant}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightSurfaceContainer}, Dark={StaticResource DarkSurfaceContainer}}"/>
         <Setter Property="Padding" Value="{OnPlatform Default='14,6,14,6', iOS='12,0,12,0'}"/>
     </Style>
 
@@ -516,19 +516,19 @@
         <Setter Property="HorizontalOptions" Value="Fill"/>
         <Setter Property="VerticalOptions" Value="Center" />
         <Setter Property="HeightRequest" Value="1"/>
-        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}"/>
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"/>
     </Style>
 
     <Style x:Key="DeviceContainer" TargetType="Border">
         <Setter Property="StrokeShape" Value="RoundRectangle 6"/>
-        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray500}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource LightOutlineVariant}, Dark={StaticResource DarkOutlineVariant}}" />
         <Setter Property="Padding" Value="8"/>
         <Setter Property="Margin" Value="0,4,0,8"/>
     </Style>
 
     <!--   Forms    -->
     <Style x:Key="FormIntro" TargetType="Label">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray400}}"/>
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource LightOnSurfaceVariant}, Dark={StaticResource DarkOnSurfaceVariant}}"/>
         <Setter Property="Margin" Value="12,6,12,0"/>
         <Setter Property="HorizontalTextAlignment" Value="Start"/>
     </Style>

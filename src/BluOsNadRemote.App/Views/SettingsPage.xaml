@@ -38,7 +38,7 @@
                                     <VisualState Name="Normal" />
                                     <VisualState Name="Selected">
                                         <VisualState.Setters>
-                                            <Setter Property="BackgroundColor" Value="{StaticResource NadAccent}" />
+                                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Select}, Dark={StaticResource Gray600}}" />
                                         </VisualState.Setters>
                                     </VisualState>
                                 </VisualStateGroup>

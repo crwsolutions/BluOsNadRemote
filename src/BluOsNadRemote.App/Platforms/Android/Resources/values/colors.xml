@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Legacy Android/MaterialComponents aliases still used by some platform surfaces. -->
-    <color name="colorPrimary">#004C39</color>
+    <color name="colorPrimary">#20383A</color>
     <!-- Status bar follows colorPrimaryDark under the MaterialComponents theme; keep it
-         aligned with the page background (LightPageBackground in Colors.xaml). -->
-    <color name="colorPrimaryDark">#E1E1E1</color>
+         aligned with the (black) navigation bar. -->
+    <color name="colorPrimaryDark">#000000</color>
     <color name="colorAccent">#D9F5F2</color>
     <color name="colorActionMenuTextColor">#FFFFFF</color>
 
     <!-- Material 3 light color roles. -->
-    <color name="m3_sys_color_light_primary">#004C39</color>
+    <color name="m3_sys_color_light_primary">#20383A</color>
     <color name="m3_sys_color_light_on_primary">#FFFFFF</color>
     <color name="m3_sys_color_light_primary_container">#D9F5F2</color>
     <color name="m3_sys_color_light_on_primary_container">#001A14</color>
     <color name="m3_sys_color_light_secondary">#4A6363</color>
     <color name="m3_sys_color_light_on_secondary">#FFFFFF</color>
-    <color name="m3_sys_color_light_secondary_container">#CCE8E7</color>
-    <color name="m3_sys_color_light_on_secondary_container">#051F1F</color>
+    <!-- Selected tab indicator pill: dark gray, white content on top. -->
+    <color name="m3_sys_color_light_secondary_container">#404040</color>
+    <color name="m3_sys_color_light_on_secondary_container">#FFFFFF</color>
     <color name="m3_sys_color_light_surface">#F4FBFA</color>
     <color name="m3_sys_color_light_on_surface">#161D1D</color>
     <color name="m3_sys_color_light_surface_variant">#DAE5E3</color>

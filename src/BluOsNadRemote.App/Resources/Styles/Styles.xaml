@@ -346,15 +346,18 @@
 	</Style>
 
 	<Style TargetType="Shell" ApplyToDerivedTypes="True">
-		<Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightPageBackground}, Dark={StaticResource DarkPageBackground}}" />
-		<Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}" />
-		<Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}" />
+		<!-- Navigation bar is black in both themes; white content keeps icons/title readable. -->
+		<Setter Property="Shell.BackgroundColor" Value="{StaticResource Black}" />
+		<Setter Property="Shell.ForegroundColor" Value="{StaticResource White}" />
+		<Setter Property="Shell.TitleColor" Value="{StaticResource White}" />
 		<Setter Property="Shell.DisabledColor" Value="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray400}}" />
 		<Setter Property="Shell.UnselectedColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
 		<Setter Property="Shell.NavBarHasShadow" Value="False" />
 		<Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light={StaticResource LightPageBackground}, Dark={StaticResource DarkPageBackground}}" />
-		<Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
-		<Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+		<!-- Selected tab content is white on Android: the indicator pill is dark gray (colors.xml).
+		     iOS keeps the accent on its native tab bar. -->
+		<Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={OnPlatform Android={StaticResource White}, Default={StaticResource Primary}}, Dark={StaticResource White}}" />
+		<Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={OnPlatform Android={StaticResource White}, Default={StaticResource Primary}}, Dark={StaticResource White}}" />
 		<Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
 	</Style>
 

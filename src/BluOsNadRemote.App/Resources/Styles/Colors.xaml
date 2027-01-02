@@ -17,7 +17,7 @@
 	<Color x:Key="Gray600">#404040</Color>
 	<Color x:Key="Gray900">#212121</Color>
 	<Color x:Key="Gray950">#141414</Color>
-	<Color x:Key="LightPageBackground">#E1E1E1</Color>
+	<Color x:Key="LightPageBackground">#AEB6BA</Color>
 	<Color x:Key="DarkPageBackground">#212121</Color>
 	<SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
 	<SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
@@ -33,7 +33,7 @@
 	<SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
 	<SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
 
-    <Color x:Key="NadAccent">#06453F</Color>
+    <Color x:Key="NadAccent">#20383A</Color>
     <Color x:Key="Select">#E8EFEE</Color>
 
 </ResourceDictionary>

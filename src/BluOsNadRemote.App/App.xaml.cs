@@ -61,5 +61,10 @@ public partial class App : Application
     {
         _playerViewModel.IsBusy = true;
         _advancedViewModel.IsBusy = true;
+
+        // The Android values/values-night status bar color follows the system night mode,
+        // not the app theme override; re-apply it once the activity exists so a forced
+        // theme matches the page background from the first frame on.
+        _themeService.SetStatusBar();
     }
 }

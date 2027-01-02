@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<!-- Night override for the status bar only: keep it aligned with the dark page
-	     background (DarkPageBackground in Colors.xaml). colorPrimary/colorAccent keep
-	     the Material 3 values from values/colors.xml. -->
-	<color name="colorPrimaryDark">#212121</color>
+	<!-- Night override for the status bar only: keep it aligned with the (black)
+	     navigation bar. colorPrimary/colorAccent keep the Material 3 values from
+	     values/colors.xml. -->
+	<color name="colorPrimaryDark">#000000</color>
+	<!-- Selected tab indicator pill: dark gray in both themes. -->
+	<color name="m3_sys_color_dark_secondary_container">#404040</color>
+	<color name="m3_sys_color_dark_on_secondary_container">#FFFFFF</color>
 </resources>

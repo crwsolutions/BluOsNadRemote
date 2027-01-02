@@ -463,6 +463,10 @@
         <Setter Property="FontSize" Value="48"/>
         <Setter Property="VerticalOptions" Value="Center"/>
         <Setter Property="BackgroundColor" Value="Transparent"/>
+        <!-- The button has no background of its own, so it must not inherit the global
+             Button style's DarkOnPrimary text color (near-black on a dark surface).
+             Same pairing as the PlayerPage ellipsis button. -->
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource White}}"/>
     </Style>
 
     <!--   Buttons    -->

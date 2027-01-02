@@ -21,6 +21,8 @@ public class MauiContentButton : UIButton
     public IContentButton? CrossPlatformLayout { get; set; }
     public event EventHandler? RemovedFromWindow;
 
+    double _lastArrangedW = -1, _lastArrangedH = -1;
+
     public MauiContentButton() : base(UIButtonType.System)
     {
         ClipsToBounds = true;
@@ -67,14 +69,52 @@ public class MauiContentButton : UIButton
     public override CGSize SizeThatFits(CGSize size)
     {
         var desired = CrossPlatformLayout?.CrossPlatformMeasure(size.Width, size.Height) ?? MauiSize.Zero;
+        // UIKit sizes this button through its intrinsic measurement and never drives
+        // LayoutSubviews, so arrange the hosted content from here (guarded, see ArrangeContent).
+        ArrangeContent(desired.Width, desired.Height);
         return new CGSize(desired.Width, desired.Height);
     }
 
     public override void LayoutSubviews()
     {
         base.LayoutSubviews();
-        _contentHost.Frame = Bounds;
-        CrossPlatformLayout?.CrossPlatformArrange(new MauiRect(0, 0, Bounds.Width, Bounds.Height));
+        // Fallback for layout passes UIKit does drive (e.g. rotation); SizeThatFits is the
+        // reliable trigger on iOS.
+        ArrangeContent(Bounds.Width, Bounds.Height);
+    }
+
+    // Arranges the hosted content into the padded bounds for the given button size.
+    // MAUI's virtual-view Arrange does not propagate the frame to the hosted platform view
+    // on iOS, so set it explicitly and force the content layout pass to run, otherwise the
+    // content's children land at the top-left corner. Guarded on size change to break any
+    // measure loop triggered by arranging.
+    void ArrangeContent(double width, double height)
+    {
+        if (Math.Abs(width - _lastArrangedW) <= 0.5 && Math.Abs(height - _lastArrangedH) <= 0.5)
+            return;
+        _lastArrangedW = width;
+        _lastArrangedH = height;
+
+        var pb = CrossPlatformLayout;
+        if (pb is null)
+            return;
+
+        var inset = ContentButtonLayout.GetInset(pb);
+        var inner = new MauiRect(inset.Left, inset.Top,
+            Math.Max(0, width - inset.HorizontalThickness),
+            Math.Max(0, height - inset.VerticalThickness));
+
+        _contentHost.Frame = new CGRect(0, 0, (nfloat)width, (nfloat)height);
+        pb.CrossPlatformArrange(new MauiRect(0, 0, width, height));
+
+        foreach (var pv in _contentHost.Subviews)
+        {
+            pv.Frame = new CGRect((nfloat)inner.X, (nfloat)inner.Y, (nfloat)inner.Width, (nfloat)inner.Height);
+            pv.SetNeedsLayout();
+            pv.LayoutIfNeeded();
+        }
+
+        _contentHost.LayoutIfNeeded();
     }
 
     public override void WillMoveToWindow(UIWindow? newWindow)

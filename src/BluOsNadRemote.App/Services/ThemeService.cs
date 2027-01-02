@@ -1,4 +1,6 @@
 ﻿using BluOsNadRemote.App.Repositories;
+using CommunityToolkit.Maui.Core;
+using CommunityToolkit.Maui.Core.Platform;
 
 namespace BluOsNadRemote.App.Services;
 
@@ -28,32 +30,44 @@ public sealed partial class ThemeService
         switch (value)
         {
             case DARK:
-                SetDarkTheme();
+                _themeRepository.SetThemeOverride(DARK);
                 break;
             case LIGHT:
-                SetLightTheme();
+                _themeRepository.SetThemeOverride(LIGHT);
                 break;
             default:
-                ClearTheme();
+                _themeRepository.ClearThemeOverride();
                 break;
         }
+
+        SetAppTheme(value switch
+        {
+            DARK => AppTheme.Dark,
+            LIGHT => AppTheme.Light,
+            _ => AppInfo.Current.RequestedTheme,
+        });
     }
 
-    private void SetDarkTheme()
+    private void SetAppTheme(AppTheme theme)
     {
-        Application.Current!.UserAppTheme = AppTheme.Dark;
-        _themeRepository.SetThemeOverride(DARK);
+        Application.Current!.UserAppTheme = theme;
+        SetStatusBar();
     }
 
-    private void SetLightTheme()
+    /// <summary>
+    /// Applies the status bar color and icon appearance, aligned with the navigation
+    /// bar (top bar background). On Android the window's default status bar color
+    /// (from colorPrimaryDark) is fixed at app start; this re-applies it after theme
+    /// switches.
+    /// </summary>
+    public void SetStatusBar()
     {
-        Application.Current!.UserAppTheme = AppTheme.Light;
-        _themeRepository.SetThemeOverride(LIGHT);
-    }
-
-    private void ClearTheme()
-    {
-        Application.Current!.UserAppTheme = AppInfo.Current.RequestedTheme;
-        _themeRepository.ClearThemeOverride();
+#if IOS15_0_OR_GREATER || ANDROID
+#pragma warning disable CA1416
+        var dark = Application.Current!.UserAppTheme == AppTheme.Dark;
+        StatusBar.SetColor((Color)Application.Current.Resources[dark ? "DarkTopBar" : "LightTopBar"]);
+        StatusBar.SetStyle(dark ? StatusBarStyle.LightContent : StatusBarStyle.DarkContent);
+#pragma warning restore CA1416
+#endif
     }
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Night overrides: design-schema dark roles. colorPrimary/colorAccent keep
+	     the accent from values/colors.xml. -->
+	<color name="colorPrimaryDark">#141414</color>
+	<!-- Selected tab indicator pill: gray, white content on top. -->
+	<color name="m3_sys_color_dark_secondary_container">#404040</color>
+	<color name="m3_sys_color_dark_on_secondary_container">#FFFFFF</color>
+	<color name="m3_sys_color_dark_primary">#919191</color>
+	<color name="m3_sys_color_dark_on_primary">#141414</color>
+	<color name="m3_sys_color_dark_primary_container">#404040</color>
+	<color name="m3_sys_color_dark_on_primary_container">#FFFFFF</color>
+	<color name="m3_sys_color_dark_secondary">#919191</color>
+	<color name="m3_sys_color_dark_on_secondary">#141414</color>
+	<color name="m3_sys_color_dark_surface">#212121</color>
+	<color name="m3_sys_color_dark_on_surface">#FFFFFF</color>
+	<color name="m3_sys_color_dark_surface_variant">#141414</color>
+	<color name="m3_sys_color_dark_on_surface_variant">#ACACAC</color>
+	<color name="m3_sys_color_dark_outline">#6E6E6E</color>
+	<color name="m3_sys_color_dark_outline_variant">#404040</color>
+</resources>
